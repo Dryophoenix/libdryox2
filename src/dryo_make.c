@@ -48,7 +48,7 @@ int dryo_make_file_rec(const char *filepath) {
 	int result;
 	char pathbuf[PATH_MAX];
 	strncpy(pathbuf, filepath, PATH_MAX);
-	if ((result = dryo_make_dirs(basename(pathbuf))) == 0) {
+	if ((result = dryo_make_dirs(dirname(pathbuf))) == 0) {
 		if ((result = dryo_make_file(filepath)) == 0) {
 			return 0;
 		}
