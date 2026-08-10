@@ -33,6 +33,8 @@ TESTBINS			= $(basename $(TESTS))
 TESTOBJDIR			= tests/build
 
 all 				: libdryox.$(LIBSUF)
+	mkdir build
+	mkdir tests/build
 
 libdryox.$(LIBSUF)	: $(addprefix $(OBJDIR)/,$(OBJS))
 	$(CC) -shared -o $@ $^
@@ -49,6 +51,9 @@ $(TESTOBJDIR)/%	: $(TESTOBJDIR)/%.o libdryox.$(LIBSUF)
 .PHONY				: clean test
 
 test				: $(addprefix $(TESTOBJDIR)/,$(TESTBINS))
+	mkdir build 
+	mkdir tests/build
 
 clean				: 
-	rm -rf tests/build/* build/*
+	rm -rf tests/build/ build/ testing/
+
