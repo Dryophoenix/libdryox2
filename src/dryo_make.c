@@ -1,6 +1,9 @@
 #include "libdryox/dryo_make.h"
+#include <fcntl.h>
+#include <libgen.h>
 #include <limits.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 
@@ -31,4 +34,23 @@ int dryo_make_dirs(const char *dirpath) {
 	// and then mkdir once more so that the final directory is made.
 	mkdir(dirpath, 0777);
 	return 0;
+}
+
+int dryo_make_file(const char *filepath) {
+	// Literally, create a file and then close it.
+	int fint = open(filepath, O_CREAT, 0666);
+	close(fint);
+	return 0;
+}
+
+int dryo_make_file_rec(const char *filepath) {
+	int result;
+	char pathbuf[PATH_MAX];
+	strncpy(pathbuf, filepath, PATH_MAX);
+	if ((result = dryo_make_dirs(basename(pathbuf)) == 0) {
+		if ((result = dryo_make_file(filepath)) == 0) {
+			return 0;
+		}
+	}
+	return 1;
 }
