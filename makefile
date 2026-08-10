@@ -53,5 +53,5 @@ $(TESTOBJDIR)/%	: $(TESTOBJDIR)/%.o libdryox.$(LIBSUF)
 test				: $(addprefix $(TESTOBJDIR)/,$(TESTBINS))
 
 clean				: 
-	rm -rf tests/build/ build/ testing/
+	rm -rf tests/build/ build/ testing/ libdryox.so libdryox.dylib
 
